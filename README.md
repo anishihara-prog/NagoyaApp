@@ -29,7 +29,7 @@ In the output, you'll find options to open the app in a
 
 集計を有効にするには、`gas/feedback.gs` の内容を既存のGoogle Apps Scriptに反映し、新しいバージョンとして再デプロイしてください。来場者のIDと初回訪問日時は、アプリごとの`<appName>_Visitors`シートに保存されます。
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+画面は `src/screens`、画面遷移は `App.js` にあります。別環境での開発手順と構成は [STRUCTURE.md](./STRUCTURE.md) を参照してください。
 
 ## Get a fresh project
 
