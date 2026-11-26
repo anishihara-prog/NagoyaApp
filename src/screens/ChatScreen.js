@@ -1,12 +1,20 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { Ionicons } from '@expo/vector-icons';
+import { useEffect, useRef, useState } from 'react';
 import {
-  View, Text, ScrollView, TextInput, TouchableOpacity,
-  StyleSheet, KeyboardAvoidingView, Platform, ActivityIndicator,
+  ActivityIndicator,
+  KeyboardAvoidingView, Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput, TouchableOpacity,
+  View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
-import { colors, spacing, radius, font } from '../theme';
 import { SERVICES } from '../data/services';
+import { colors, font, radius, spacing } from '../theme';
+
+const CHAT_PROXY_URL =
+  process.env.EXPO_PUBLIC_CHAT_PROXY_URL || 'https://your-chat-proxy.example.com/api/chat';
 
 const SERVICES_TEXT = SERVICES.map(
   (s) => `■${s.title}\n${s.detail}\nURL: ${s.url}`
@@ -119,27 +127,22 @@ export default function ChatScreen({ navigation, route }) {
     setLoading(true);
 
     try {
-      const apiKey = process.env.EXPO_PUBLIC_GEMINI_API_KEY ?? '';
-      const res = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent?key=${apiKey}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            system_instruction: {
-              parts: [{ text: `あなたは名古屋市の行政サービスに詳しいアシスタントです。ユーザープロフィール：${profileText}。\n\n以下は名古屋市の公式サービス一覧（最新情報）です。この情報をもとに、具体的なサービス名・申請先・必要書類・公式URLを含めて日本語で簡潔に回答してください。箇条書きを適宜使い、見やすく整理してください。\n\n${SERVICES_TEXT}` }],
-            },
-            contents: chatHistory.current,
-            generationConfig: { maxOutputTokens: 1000 },
-          }),
-        }
-      );
+      const res = await fetch(CHAT_PROXY_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: msg,
+          history: chatHistory.current.slice(-8),
+          profileText,
+          servicesText: SERVICES_TEXT,
+        }),
+      });
       const data = await res.json();
       if (!res.ok) {
-        const errMsg = data.error?.message ?? `APIエラー (${res.status})`;
+        const errMsg = data.error?.message ?? data.error ?? `APIエラー (${res.status})`;
         throw new Error(errMsg);
       }
-      const reply = stripMarkdown(data.candidates?.[0]?.content?.parts?.[0]?.text ?? 'エラーが発生しました。');
+      const reply = stripMarkdown(data.reply ?? 'エラーが発生しました。');
       chatHistory.current.push({ role: 'model', parts: [{ text: reply }] });
       setMessages((prev) => [...prev, { id: Date.now() + 1, role: 'bot', text: reply }]);
     } catch (e) {
