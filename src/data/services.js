@@ -579,11 +579,7 @@ export const SERVICES = [
     welnet: false, cond: (s) => s.children.length > 0 || s.concerns?.includes('education') || s.concerns?.includes('dv') || s.children?.some(c => c.status === 'futoko'),
   },
   {
-    id: 67, title: '子どもの体験活動交通費助成', cat: 'money', urgent: false, target: 'child', grayzone: false,
-    desc: '名古屋市在住の小学生が体験活動に出かける際の交通費を助成するモデル事業。',
-    detail: '【対象年齢】子ども12歳以下 / 子ども6〜12歳\n【対象】名古屋市在住の小学生\n【内容】親子等で体験活動に出かける際の交通費を助成\n【対象経費】9月から11月の土日祝日（あいちウィーク中の平日も対象）\n【助成額】期間を通じて1人上限2,000円（1日あたり上限：土日祝日310円、あいちウィークの平日430円）\n【応募方法】名古屋市電子申請サービス\n【注意】応募は、小学生1人につき、1回までです。',
-    url: 'https://www.city.nagoya.jp/kodomo/kosodate/1034342/1008991/1036125.html', contact: '子ども青少年局企画経理課（052-972-4653）',
-    welnet: false, cond: (s) => s.children.some(c => (c.age||c) >= 6 && (c.age||c) <= 12),
+
   },
   {
     id: 68, title: 'エリア支援保育所事業', cat: 'child', subcat: 'child_consult', urgent: false, target: 'child', grayzone: false,
