@@ -395,7 +395,7 @@ export default function ProfileScreen({ navigation }) {
 
         <View style={styles.footer}>
           <FeedbackForm appName="NagoyaApp" />
-          <Text style={styles.footerTxt}>Produce by akiko.n</Text>
+          <Text style={styles.footerTxt}>Produce by a.nishihara</Text>
         </View>
 
         <View style={{ height: 32 }} />
@@ -415,7 +415,7 @@ const styles = StyleSheet.create({
   cityBadgeTxt: { fontSize: 11, fontWeight: font.medium, color: colors.primary },
   heroTitle: { fontSize: 20, fontWeight: font.semibold, color: colors.textPrimary, lineHeight: 28, marginBottom: 6 },
   heroSub: { fontSize: 13, color: colors.textSecondary, lineHeight: 20 },
-  heroDisclaimer: { fontSize: 11, fontWeight: 'bold', color: colors.textTertiary, lineHeight: 16, marginTop: 8 },
+  heroDisclaimer: { fontSize: 11, fontWeight: 'bold', color: colors.textPrimary, lineHeight: 16, marginTop: 8 },
   block: { padding: spacing.lg, paddingBottom: spacing.md },
   secHdr: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 6 },
   secTitle: { fontSize: 14, fontWeight: font.semibold, color: colors.textPrimary },
