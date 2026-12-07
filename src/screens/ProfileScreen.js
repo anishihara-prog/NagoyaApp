@@ -147,7 +147,7 @@ export default function ProfileScreen({ navigation }) {
           <VisitorCount appName="NagoyaApp" />
           <Text style={styles.heroTitle}>あなたの世帯に合った{'\n'}サービスを探す</Text>
           <Text style={styles.heroSub}>詳しく入力するほど、あなたに合ったサービスが絞り込まれます。</Text>
-          <Text style={styles.heroDisclaimer}>※ 掲載内容はすべてを網羅しているわけではありません。最新情報は各区役所等でご確認ください。</Text>
+          <Text style={styles.heroDisclaimer}>※本ページは個人が作成したものであり、名古屋市をはじめとする行政機関とは関係ありません。制度や手続きの最新情報・詳細は、各行政機関や公式窓口にてご確認ください。</Text>
         </View>
 
         {/* ── お住まいの区 ── */}
@@ -392,7 +392,7 @@ export default function ProfileScreen({ navigation }) {
 
         <View style={styles.footer}>
           <FeedbackForm appName="NagoyaApp" />
-          <Text style={styles.footerTxt}>Produce by akiko.n</Text>
+          <Text style={styles.footerTxt}>Produce by a.nishihara</Text>
         </View>
 
         <View style={{ height: 32 }} />
@@ -412,7 +412,7 @@ const styles = StyleSheet.create({
   cityBadgeTxt: { fontSize: 11, fontWeight: font.medium, color: colors.primary },
   heroTitle: { fontSize: 20, fontWeight: font.semibold, color: colors.textPrimary, lineHeight: 28, marginBottom: 6 },
   heroSub: { fontSize: 13, color: colors.textSecondary, lineHeight: 20 },
-  heroDisclaimer: { fontSize: 11, color: colors.textTertiary, lineHeight: 16, marginTop: 8 },
+  heroDisclaimer: { fontSize: 11, fontWeight: 'bold', color: colors.textTertiary, lineHeight: 16, marginTop: 8 },
   block: { padding: spacing.lg, paddingBottom: spacing.md },
   secHdr: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 6 },
   secTitle: { fontSize: 14, fontWeight: font.semibold, color: colors.textPrimary },
@@ -442,3 +442,6 @@ const styles = StyleSheet.create({
   footer: { alignItems: 'center', paddingTop: spacing.md, gap: spacing.sm },
   footerTxt: { fontSize: 11, color: colors.textSecondary },
 });
+```[cite: 2]
+
+`NagoyaApp/src/screens/ProfileScreen.js`（`master` ブランチ）に貼り付けて **Commit changes** を押してください[cite: 2]。文字サイズや色、余白を調整したい場合もお知らせください。
