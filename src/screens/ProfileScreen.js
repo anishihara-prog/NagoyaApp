@@ -1,14 +1,17 @@
-import React, { useState } from 'react';
+import { Ionicons } from '@expo/vector-icons';
+import { useState } from 'react';
 import {
-  View, Text, ScrollView, TextInput, TouchableOpacity,
+  ScrollView,
   StyleSheet,
+  Text,
+  TextInput, TouchableOpacity,
+  View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Ionicons } from '@expo/vector-icons';
-import { colors, spacing, radius, font } from '../theme';
-import { DISTRICT_LIST } from '../data/districts';
 import FeedbackForm from '../components/FeedbackForm';
 import VisitorCount from '../components/VisitorCount';
+import { DISTRICT_LIST } from '../data/districts';
+import { colors, font, radius, spacing } from '../theme';
 
 const TB = ({ label, active, onPress, style }) => (
   <TouchableOpacity onPress={onPress} style={[styles.tb, active && styles.tbOn, style]} activeOpacity={0.7}>
@@ -392,7 +395,7 @@ export default function ProfileScreen({ navigation }) {
 
         <View style={styles.footer}>
           <FeedbackForm appName="NagoyaApp" />
-          <Text style={styles.footerTxt}>Produce by a.nishihara</Text>
+          <Text style={styles.footerTxt}>Produce by akiko.n</Text>
         </View>
 
         <View style={{ height: 32 }} />
@@ -442,6 +445,3 @@ const styles = StyleSheet.create({
   footer: { alignItems: 'center', paddingTop: spacing.md, gap: spacing.sm },
   footerTxt: { fontSize: 11, color: colors.textSecondary },
 });
-```[cite: 2]
-
-`NagoyaApp/src/screens/ProfileScreen.js`（`master` ブランチ）に貼り付けて **Commit changes** を押してください[cite: 2]。文字サイズや色、余白を調整したい場合もお知らせください。
