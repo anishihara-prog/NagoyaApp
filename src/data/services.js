@@ -579,9 +579,6 @@ export const SERVICES = [
     welnet: false, cond: (s) => s.children.length > 0 || s.concerns?.includes('education') || s.concerns?.includes('dv') || s.children?.some(c => c.status === 'futoko'),
   },
   {
-
-  },
-  {
     id: 68, title: 'エリア支援保育所事業', cat: 'child', subcat: 'child_consult', urgent: false, target: 'child', grayzone: false,
     desc: '公立保育所が地域の子育て家庭の相談窓口となり、情報提供・関係機関へのつなぎや、地域の保育施設向けの研修交流を行う事業。',
     detail: '【対象年齢】子ども5歳以下\n【対象】名古屋市で子育て中・これから子育てを始める家庭、地域の教育・保育施設等\n【内容】①専用電話・相談スペースでの育児相談、情報提供、関係機関への案内　②子育てサロンの実施　③地域の教育・保育施設向けの研修・施設間交流\n【利用方法】お住まいの区のエリア支援保育所（市内16区・59か所）へ電話で相談（月〜金 9:00〜17:00）\n【費用】無料',
